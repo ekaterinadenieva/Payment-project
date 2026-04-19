@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: changelog/scripts/add_payment.sql
+

@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://postgres:5432/payments
+    username: postgres
+    password: postgres
+  liquibase:
+    enabled: true
+    url: jdbc:postgresql://postgres:5432/payments
+    user: postgres
+    password: postgres
+    change-log: classpath:/changelog/changelog.yml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+    metrics:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
